@@ -43,7 +43,8 @@ This project delivers a production-ready **LLM Operations Analytics Platform** d
 **Business Objective:** Identify which specific AI model (GPT-4, Claude, Mistral, Llama) exhibits the highest query regeneration/retry rates and SLA breaches to optimize API routing.
 * **Key SQL Techniques:** `GROUP BY model_name`, `COUNT(*)`, Aggregations.
 
-![Model Failure Analysis Output](images/sql_scenario1_model_fail.png)
+![Model Failure Analysis Output]<img width="1181" height="406" alt="image" src="https://github.com/user-attachments/assets/dc4da9d9-32ca-4c18-adff-41919b19247a" />
+
 
 ---
 
@@ -51,7 +52,8 @@ This project delivers a production-ready **LLM Operations Analytics Platform** d
 **Business Objective:** Locate prompt domains (e.g., Coding, Math, Summarization) where users suffer poor experiences and high latency.
 * **Key SQL Techniques:** Multi-metric grouping with `HAVING` filters for low CSAT ($<2.5$) and high latency ($>5\text{s}$).
 
-![Problematic Categories Output](images/sql_scenario2_categories.png)
+![Problematic Categories Output]<img width="577" height="444" alt="image" src="https://github.com/user-attachments/assets/a791f3d1-f9b7-4509-aedd-7c6197b0c796" />
+
 
 ---
 
@@ -60,10 +62,12 @@ This project delivers a production-ready **LLM Operations Analytics Platform** d
 * **Key SQL Techniques:** Sorting with `ORDER BY csat_score ASC` and Pagination with `LIMIT 3 OFFSET x`.
 
 * **Page 1 (First 3 Worst Logs - `OFFSET 0`):**
-  ![QA Inspection Page 1](images/sql_scenario3_page1.png)
+  ![QA Inspection Page 1]<img width="393" height="464" alt="image" src="https://github.com/user-attachments/assets/98c246ab-cf55-403e-a219-45b576f86fab" />
+
 
 * **Page 2 (Next 3 Worst Logs - `OFFSET 3`):**
-  ![QA Inspection Page 2](images/sql_scenario3_page2.png)
+  ![QA Inspection Page 2]<img width="400" height="465" alt="image" src="https://github.com/user-attachments/assets/bca60998-6889-4f17-a167-31884e2dc7f6" />
+
 
 ---
 
@@ -71,7 +75,8 @@ This project delivers a production-ready **LLM Operations Analytics Platform** d
 **Business Objective:** Benchmark every single prompt execution time against the global system average response latency, enabling System Engineers to flag anomaly slowness.
 * **Key SQL Techniques:** Window Function `AVG(latency_seconds) OVER()`.
 
-![Latency Baseline Comparison Output](images/sql_window_latency_baseline.png)
+![Latency Baseline Comparison Output]<img width="590" height="362" alt="image" src="https://github.com/user-attachments/assets/2464ee15-0167-4bee-8bfb-d30367e5b39e" />
+
 
 ---
 
@@ -79,4 +84,5 @@ This project delivers a production-ready **LLM Operations Analytics Platform** d
 **Business Objective:** Extract the top 2 lowest CSAT / highest response time queries within **each** prompt category so engineering teams can prioritize immediate fixes.
 * **Key SQL Techniques:** `DENSE_RANK() OVER (PARTITION BY prompt_category ORDER BY csat_score ASC, latency_seconds DESC)`.
 
-![Top 2 Worst Performers Out
+<img width="582" height="477" alt="image" src="https://github.com/user-attachments/assets/aea5fb0d-7a22-4065-859e-94fbf51d41ce" />
+
