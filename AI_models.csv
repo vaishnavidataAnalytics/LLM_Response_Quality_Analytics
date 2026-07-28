@@ -1,0 +1,5 @@
+model_id,model_name,version,cost_per_1k_tokens
+1,GPT-4o,v4.2,0.0050
+2,Claude-3.5-Sonnet,v3.5,0.0030
+3,Llama-3-70B,v3.0,0.0008
+4,Mistral-Large,v2.1,0.0020
